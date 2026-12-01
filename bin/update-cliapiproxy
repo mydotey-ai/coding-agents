@@ -1,0 +1,8 @@
+#!/bin/bash
+
+source ~/bin/enable-proxy
+
+curl -fsSL -o /tmp/cliproxyapi-installer \
+  https://raw.githubusercontent.com/router-for-me/cliproxyapi-installer/refs/heads/master/cliproxyapi-installer
+
+bash /tmp/cliproxyapi-installer upgrade
