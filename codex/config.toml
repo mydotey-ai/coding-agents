@@ -7,6 +7,6 @@ model_catalog_json = "~/.codex/models.json"
 
 [model_providers.cpa]
 name = "cpa"
-base_url = "https://127.0.0.1/v1"
+base_url = "http://127.0.0.1:8317/v1"
 wire_api = "responses"
 env_key = "CPA_API_KEY"
