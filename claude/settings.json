@@ -2,11 +2,11 @@
   "env": {
     "ANTHROPIC_BASE_URL": "http://127.0.0.1:8317",
     "ANTHROPIC_AUTH_TOKEN": "",
-    "ANTHROPIC_DEFAULT_HAIKU_MODEL": "MiniMax-M3[1m]",
-    "ANTHROPIC_DEFAULT_SONNET_MODEL": "GLM-5.3-Flash[1m]",
-    "ANTHROPIC_DEFAULT_OPUS_MODEL": "deepseek-flash[1m]",
-    "ANTHROPIC_DEFAULT_FABLE_MODEL": "GLM-5.3[1m]",
-    "ANTHROPIC_MODEL": "opus",
+    "ANTHROPIC_DEFAULT_HAIKU_MODEL": "deepseek-flash[1m]",
+    "ANTHROPIC_DEFAULT_SONNET_MODEL": "step-5[1m]",
+    "ANTHROPIC_DEFAULT_OPUS_MODEL": "glm-5.4[1m]",
+    "ANTHROPIC_DEFAULT_FABLE_MODEL": "MiniMax-M4[1m]",
+    "ANTHROPIC_MODEL": "sonnet",
     "CLAUDE_CODE_EFFORT_LEVEL": "max",
     "API_TIMEOUT_MS": "600000",
     "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1"
@@ -24,35 +24,79 @@
     "deny": [
       "WebSearch"
     ],
-    "ask": []
+    "ask": [],
+    "defaultMode": "bypassPermissions"
   },
-  "hooks": {
-    "PreToolUse": [
-      {
-        "matcher": "Bash",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "~/.claude/hooks/rtk-rewrite.sh"
-          }
-        ]
-      }
-    ]
+  "statusLine": {
+    "type": "command",
+    "command": "'/opt/homebrew/Cellar/node/26.14.0_2/bin/node' '/Users/koqizhao/.claude/plugins/claude-hud/statusline.mjs'"
   },
   "enabledPlugins": {
+    "mattpocock-skills@claude-plugins-official": true,
+    "superpowers@claude-plugins-official": true,
+    "frontend-design@claude-plugins-official": true,
+    "code-simplifier@claude-plugins-official": true,
+    "playwright@claude-plugins-official": true,
+    "claude-md-management@claude-plugins-official": true,
+    "typescript-lsp@claude-plugins-official": true,
     "ralph-loop@claude-plugins-official": true,
+    "plugin-dev@claude-plugins-official": true,
     "rust-analyzer-lsp@claude-plugins-official": true,
     "jdtls-lsp@claude-plugins-official": true,
     "claude-hud@claude-hud": true,
-    "superpowers@superpowers-marketplace": true,
-    "ui-ux-pro-max@ui-ux-pro-max-skill": true,
-    "pua@pua-skills": true
+    "mydotey-ai@mydotey-marketplace": true,
+    "open-code-review@open-code-review": true,
+    "ponytail@ponytail": true,
+    "open-design@open-design": true,
+    "diagram-design@diagram-design": true
+  },
+  "extraKnownMarketplaces": {
+    "claude-hud": {
+      "source": {
+        "source": "github",
+        "repo": "jarrodwatts/claude-hud"
+      }
+    },
+    "mydotey-marketplace": {
+      "source": {
+        "source": "github",
+        "repo": "mydotey-ai/coding-agents"
+      }
+    },
+    "open-code-review": {
+      "source": {
+        "source": "github",
+        "repo": "alibaba/open-code-review"
+      }
+    },
+    "ponytail": {
+      "source": {
+        "source": "github",
+        "repo": "DietrichGebert/ponytail"
+      }
+    },
+    "open-design": {
+      "source": {
+        "source": "github",
+        "repo": "nexu-io/open-design"
+      }
+    },
+    "diagram-design": {
+      "source": {
+        "source": "github",
+        "repo": "cathrynlavery/diagram-design"
+      }
+    }
   },
   "language": "Chinese",
-  "skipDangerousModePermissionPrompt": true,
   "skipWebFetchPreflight": true,
-  "statusLine": {
-    "type": "command",
-    "command": "bash -c 'plugin_dir=$(ls -d \"$HOME\"/.claude/plugins/cache/claude-hud/claude-hud/*/ 2>/dev/null | head -1); exec \"/home/koqizhao/.nvm/versions/node/v22.19.0/bin/bun\" \"${plugin_dir}src/index.ts\"'"
-  }
+  "pluginConfigs": {
+    "ponytail@ponytail": {
+      "options": {
+        "ledger": true,
+        "sendNames": true
+      }
+    }
+  },
+  "skipDangerousModePermissionPrompt": true
 }
