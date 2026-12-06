@@ -2,11 +2,32 @@
 
 set -x
 
-# linux
-dsh plugin --profile web update
-systemctl --user daemon-reload
-systemctl --user restart dsh-web
+# 1) 更新 web profile 的插件（lockfile 与 node_modules）
+if ! dsh plugin --profile web update; then
+  echo "plugin update failed, not restarting the web service" >&2
+  exit 1
+fi
 
-# mac
-#dsh plugin --profile web update
-#launchctl kickstart -k "gui/$(id -u)/com.deepseek.dsh.web"
+# 2) 重启 web GUI 服务
+#    Linux:  systemd user unit "dsh-web"
+#    macOS:  launchd agent  "com.deepseek.dsh.web"
+#            (可用 DSH_WEB_LABEL 覆盖旧标签 com.deepseek.dsh.npm-web)
+case "$(uname -s)" in
+  Darwin)
+    LABEL="${DSH_WEB_LABEL:-com.deepseek.dsh.web}"
+    DOMAIN="gui/$(id -u)"
+    if launchctl print "${DOMAIN}/${LABEL}" >/dev/null 2>&1; then
+      launchctl kickstart -k "${DOMAIN}/${LABEL}"
+    else
+      launchctl bootstrap "${DOMAIN}" "${HOME}/Library/LaunchAgents/${LABEL}.plist"
+    fi
+    ;;
+  Linux)
+    systemctl --user daemon-reload
+    systemctl --user restart dsh-web
+    ;;
+  *)
+    echo "unsupported OS: $(uname -s)" >&2
+    exit 1
+    ;;
+esac
